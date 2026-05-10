@@ -1,0 +1,1 @@
+"""MoodCartography CLI package."""

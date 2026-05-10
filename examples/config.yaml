@@ -1,0 +1,82 @@
+# ═══════════════════════════════════════════════════
+# MoodCartography Configuration
+# ═══════════════════════════════════════════════════
+#
+# Copy this file to ~/.config/moodcartography/config.yaml
+# or place it in the project root and load with --config
+
+# ── MiMo API ──
+api:
+  base_url: "https://api.xiaomimimo.com/v1"
+  # API key: set MIMO_API_KEY environment variable instead of hardcoding here
+
+# ── Default model settings ──
+models:
+  chat: "miMo-V2.5-Flash"       # Fast, cheap — good for first 4 layers
+  chat_pro: "miMo-V2.5-Pro"      # More capable — good for poetic synthesis
+  vision: "miMo-V2.5-Vision"
+  tts: "miMo-TTS-1.0"
+
+# ── Pipeline settings ──
+pipeline:
+  parallel_layers: true   # Run Historical/Cultural/Emotional/Sensory in parallel
+  max_retries: 2          # Retry failed layer calls
+  temperature: 0.9        # Creative temperature for prose layers
+
+# ── TTS settings ──
+tts:
+  voice: "nova"           # MiMo voice: nova, shimmer, echo, onyx, fable, alloy
+  speed: 1.0
+  max_chars: 1000         # Truncate text to this many chars before TTS
+
+# ── Output settings ──
+output:
+  format: "text"          # text | json | html
+  include_layers: true    # Show all 5 layers or just the final prose
+  audio_dir: "./audio"    # Where TTS files land
+
+# ── Persona presets ──
+personas:
+  wanderer:
+    description: "A curious soul drifting through unfamiliar streets"
+    temperature: 0.8
+  poet:
+    description: "Finding verse in every shadow and shop window"
+    temperature: 0.95
+  historian:
+    description: "Seeing centuries stacked like geological strata"
+    temperature: 0.7
+  flaneur:
+    description: "The idle stroller, observing the theater of urban life"
+    temperature: 0.85
+  exile:
+    description: "Longing for a home that exists only in memory"
+    temperature: 0.9
+  dreamer:
+    description: "Blurring the line between the real city and the imagined one"
+    temperature: 1.0
+
+# ── Mood presets ──
+moods:
+  - melancholic
+  - euphoric
+  - nostalgic
+  - curious
+  - restless
+  - serene
+  - awestruck
+  - lonely
+  - amorous
+  - contemplative
+
+# ── Moment presets ──
+moments:
+  - midnight
+  - dawn
+  - morning rush
+  - noon
+  - golden hour
+  - twilight
+  - rainy afternoon
+  - snowy evening
+  - festival night
